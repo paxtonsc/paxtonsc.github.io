@@ -1,3 +1,4 @@
+{% unless post.url == "/missoula/" and post.sitemap == false %}
 {% include base_path %}
 
 {% if page.tags %}
@@ -87,3 +88,4 @@
 
   </article>
 </div>
+{% endunless %}
