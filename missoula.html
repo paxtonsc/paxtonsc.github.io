@@ -16,6 +16,13 @@ sitemap: false
   p {max-width: 65ch}
   label {display: block; font-weight: 600}
   input {box-sizing: border-box; width: min(100%, 28rem); padding: .65rem; font: inherit; margin: .4rem 0 1rem}
+  .filters {display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem}
+  select {display: block; width: 100%; padding: .55rem; margin-top: .25rem; font: inherit}
+  .summary {display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: 1.2rem 0 .5rem}
+  .summary div {min-width: 11rem}
+  dt {font-size: .9rem}
+  dd {margin: 0; font-size: 1.5rem; font-weight: 650}
+  #coverage {font-size: .88rem}
   .table {overflow-x: auto; border: 1px solid #aab8af; border-radius: .5rem; background: white}
   table {width: 100%; border-collapse: collapse; font-size: .9rem}
   th, td {text-align: left; vertical-align: top; padding: .7rem; border-bottom: 1px solid #dce4dd}
@@ -28,26 +35,68 @@ sitemap: false
   <h1>Missoula rental tracker</h1>
   <p>Weekly asking-rent and availability observations for 2–3 bedroom rentals near
   Slant Streets, University District, and Riverfront. The target is a 12-month lease starting in August 2027.</p>
+  <div class="filters"><label>Neighborhood<select data-field="area"><option value="">All</option><option>Near University District</option><option>Riverfront</option><option>Slant Streets</option><option>University District</option></select></label><label>Type<select data-field="property_type"><option value="">All</option><option>Apartment</option><option>House</option><option>Lower-level unit</option><option>Townhouse</option></select></label><label>Beds<select data-field="bedrooms"><option value="">All</option><option>2</option><option>3</option></select></label><label>Baths<select data-field="bathrooms"><option value="">All</option><option>1</option><option>1.5</option></select></label><label>August fit<select data-field="august_2027_fit"><option value="">All</option><option>Confirmed</option><option>Incompatible</option><option>Unconfirmed</option></select></label><label>Furnishing<select data-field="furnishing"><option value="">All</option><option>Furnished</option><option>Unfurnished</option><option>Unknown</option></select></label></div>
+  <dl class="summary" aria-live="polite">
+    <div><dt>Matching properties</dt><dd id="count">—</dd></div>
+    <div><dt>Average monthly cost</dt><dd id="average-cost">—</dd></div>
+    <div><dt>Average monthly cost / sq ft</dt><dd id="average-unit-cost">—</dd></div>
+  </dl>
+  <p id="coverage"></p>
+  <p>Averages use each property's latest matching observation, including disclosed required monthly fees.
+  The per-square-foot average uses only properties with a listed size.</p>
   <label for="filter">Search observations</label>
   <input type="search" id="filter" placeholder="Try Riverfront or Confirmed">
   <div class="table" role="region" aria-label="Rental observations" tabindex="0">
     <table>
-      <thead><tr><th scope="col">Observed</th><th scope="col">Address</th><th scope="col">Area</th><th scope="col">Type</th><th scope="col">Beds</th><th scope="col">Baths</th><th scope="col">Monthly rent</th><th scope="col">Availability</th><th scope="col">Lease</th><th scope="col">August fit</th><th scope="col">Status</th><th scope="col">Notes</th><th scope="col">Source</th></tr></thead>
-      <tbody><tr><td>2027-01-01</td><td>107 E Kent Ave</td><td>University District</td><td>House</td><td>2</td><td>1.5</td><td>$1,900</td><td>Available now</td><td>6 months listed as negotiable</td><td>Unconfirmed</td><td>Advertised</td><td>Advertised by Bitterroot Property Management</td><td><a href="https://www.forrent.com/mt/missoula/107-e-kent-ave/b9tj5db">Listing</a></td></tr>
-<tr><td>2027-01-01</td><td>416 Evans Ave #B</td><td>University District</td><td>Lower-level unit</td><td>3</td><td>1</td><td>$1,595</td><td>Move-in ready</td><td>—</td><td>Unconfirmed</td><td>Advertised</td><td>Neighborhood results page includes this address</td><td><a href="https://www.zumper.com/apartments-for-rent/missoula-mt/university-district">Listing</a></td></tr>
-<tr><td>2027-01-01</td><td>534 S 1st St W</td><td>Riverfront</td><td>House</td><td>2</td><td>1</td><td>$1,800</td><td>—</td><td>Lease ends 2027-06-21 when owner takes occupancy</td><td>Incompatible</td><td>Advertised</td><td>Exact move-in date not shown</td><td><a href="https://www.homes.com/property/534-s-1st-st-w-missoula-mt/whye4y05355mf/">Listing</a></td></tr>
-<tr><td>2027-01-01</td><td>1412 S 2nd St W #C</td><td>Riverfront</td><td>Apartment</td><td>2</td><td>1</td><td>$1,300 + $75 fees</td><td>Available now</td><td>6–8 months</td><td>Incompatible</td><td>Advertised</td><td>Search snapshot is older and current availability needs rechecking</td><td><a href="https://www.trulia.com/home/1412-s-2nd-st-w-c-missoula-mt-59801-2088601945">Listing</a></td></tr></tbody>
+      <thead><tr><th scope="col">Observed</th><th scope="col">Address</th><th scope="col">Area</th><th scope="col">Type</th><th scope="col">Beds</th><th scope="col">Baths</th><th scope="col">Furnishing</th><th scope="col">Sq ft</th><th scope="col">Monthly rent</th><th scope="col">Monthly cost / sq ft</th><th scope="col">Availability</th><th scope="col">Lease</th><th scope="col">August fit</th><th scope="col">Status</th><th scope="col">Notes</th><th scope="col">Source</th></tr></thead>
+      <tbody><tr data-area="University District" data-property-type="House" data-bedrooms="2" data-bathrooms="1.5" data-august-2027-fit="Unconfirmed" data-furnishing="Unknown" data-property="107 e kent ave" data-cost="1900.0" data-unit-cost="0.95"><td>2027-01-01</td><td>107 E Kent Ave</td><td>University District</td><td>House</td><td>2</td><td>1.5</td><td>Unknown</td><td>2,000</td><td>$1,900</td><td>$0.95</td><td>Available now</td><td>6 months listed as negotiable</td><td>Unconfirmed</td><td>Advertised</td><td>Advertised by Bitterroot Property Management</td><td><a href="https://www.forrent.com/mt/missoula/107-e-kent-ave/b9tj5db">forrent.com</a></td></tr>
+<tr data-area="University District" data-property-type="Lower-level unit" data-bedrooms="3" data-bathrooms="1" data-august-2027-fit="Unconfirmed" data-furnishing="Unknown" data-property="416 evans ave #b" data-cost="1595.0" data-unit-cost="0"><td>2027-01-01</td><td>416 Evans Ave #B</td><td>University District</td><td>Lower-level unit</td><td>3</td><td>1</td><td>Unknown</td><td>—</td><td>$1,595</td><td>—</td><td>Move-in ready</td><td>—</td><td>Unconfirmed</td><td>Advertised</td><td>Neighborhood results page includes this address</td><td><a href="https://www.zumper.com/apartments-for-rent/missoula-mt/university-district">zumper.com</a></td></tr>
+<tr data-area="Riverfront" data-property-type="House" data-bedrooms="2" data-bathrooms="1" data-august-2027-fit="Incompatible" data-furnishing="Unknown" data-property="534 s 1st st w" data-cost="1800.0" data-unit-cost="1.8"><td>2027-01-01</td><td>534 S 1st St W</td><td>Riverfront</td><td>House</td><td>2</td><td>1</td><td>Unknown</td><td>1,000</td><td>$1,800</td><td>$1.80</td><td>—</td><td>Lease ends 2027-06-21 when owner takes occupancy</td><td>Incompatible</td><td>Advertised</td><td>Exact move-in date not shown</td><td><a href="https://www.homes.com/property/534-s-1st-st-w-missoula-mt/whye4y05355mf/">homes.com</a></td></tr>
+<tr data-area="Riverfront" data-property-type="Apartment" data-bedrooms="2" data-bathrooms="1" data-august-2027-fit="Incompatible" data-furnishing="Unknown" data-property="1412 s 2nd st w #c" data-cost="1375.0" data-unit-cost="0"><td>2027-01-01</td><td>1412 S 2nd St W #C</td><td>Riverfront</td><td>Apartment</td><td>2</td><td>1</td><td>Unknown</td><td>—</td><td>$1,300 + $75 fees</td><td>—</td><td>Available now</td><td>6–8 months</td><td>Incompatible</td><td>Advertised</td><td>Search snapshot is older and current availability needs rechecking</td><td><a href="https://www.trulia.com/home/1412-s-2nd-st-w-c-missoula-mt-59801-2088601945">trulia.com</a></td></tr>
+<tr data-area="Slant Streets" data-property-type="House" data-bedrooms="2" data-bathrooms="1" data-august-2027-fit="Unconfirmed" data-furnishing="Furnished" data-property="slant street house with big yard" data-cost="2500.0" data-unit-cost="2.5"><td>2027-01-01</td><td>Slant Street house with big yard</td><td>Slant Streets</td><td>House</td><td>2</td><td>1</td><td>Furnished</td><td>1,000</td><td>$2,200 + $300 fees</td><td>$2.50</td><td>2027-04-30</td><td>2-month minimum</td><td>Unconfirmed</td><td>Advertised</td><td>Power and internet listed at $300 monthly</td><td><a href="https://www.furnishedfinder.com/property/854226_1">Furnished Finder</a></td></tr>
+<tr data-area="University District" data-property-type="Apartment" data-bedrooms="2" data-bathrooms="1" data-august-2027-fit="Unconfirmed" data-furnishing="Furnished" data-property="university flat" data-cost="1950.0" data-unit-cost="1.95"><td>2027-01-01</td><td>University Flat</td><td>University District</td><td>Apartment</td><td>2</td><td>1</td><td>Furnished</td><td>1,000</td><td>$1,950 + $0 fees</td><td>$1.95</td><td>2027-03-22</td><td>1-month minimum</td><td>Unconfirmed</td><td>Advertised</td><td>Utilities included</td><td><a href="https://www.furnishedfinder.com/property/916324_1">Furnished Finder</a></td></tr>
+<tr data-area="Near University District" data-property-type="Apartment" data-bedrooms="3" data-bathrooms="1" data-august-2027-fit="Unconfirmed" data-furnishing="Furnished" data-property="university classic living" data-cost="2750.0" data-unit-cost="2.0833333333333335"><td>2027-01-01</td><td>University Classic Living</td><td>Near University District</td><td>Apartment</td><td>3</td><td>1</td><td>Furnished</td><td>1,320</td><td>$2,750 + $0 fees</td><td>$2.08</td><td>2026-12-27</td><td>1-month minimum</td><td>Unconfirmed</td><td>Advertised</td><td>Utilities included</td><td><a href="https://www.furnishedfinder.com/property/942899_1">Furnished Finder</a></td></tr>
+<tr data-area="Near University District" data-property-type="Townhouse" data-bedrooms="3" data-bathrooms="1.5" data-august-2027-fit="Unconfirmed" data-furnishing="Furnished" data-property="downtown / university townhome" data-cost="3200.0" data-unit-cost="0"><td>2027-01-01</td><td>Downtown / University townhome</td><td>Near University District</td><td>Townhouse</td><td>3</td><td>1.5</td><td>Furnished</td><td>—</td><td>$3,200 + $0 fees</td><td>—</td><td>2027-01-07</td><td>1-month minimum</td><td>Unconfirmed</td><td>Advertised</td><td>Utilities included</td><td><a href="https://www.furnishedfinder.com/property/774932_1">Furnished Finder</a></td></tr></tbody>
     </table>
   </div>
   <p id="empty" hidden role="status">No observations match your search.</p>
 </main>
 <script>
   const filter = document.getElementById('filter');
+  const selects = [...document.querySelectorAll('select[data-field]')];
   const rows = [...document.querySelectorAll('tbody tr')];
-  filter.addEventListener('input', () => {
+  const currency = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
+
+  function showAverage(id, values) {
+    const average = values.reduce((sum, value) => sum + value, 0) / values.length;
+    document.getElementById(id).textContent = values.length ? currency.format(average) : '—';
+  }
+
+  function update() {
     const query = filter.value.trim().toLowerCase();
-    rows.forEach(row => { row.hidden = !row.textContent.toLowerCase().includes(query); });
-    document.getElementById('empty').hidden = rows.some(row => !row.hidden);
-  });
+    const properties = new Map();
+    for (const row of rows) {
+      const matches = row.textContent.toLowerCase().includes(query) &&
+        selects.every(select => !select.value ||
+          row.getAttribute('data-' + select.dataset.field.replaceAll('_', '-')) === select.value);
+      row.hidden = !matches;
+      if (matches && !properties.has(row.dataset.property)) {
+        properties.set(row.dataset.property, row);
+      }
+    }
+    const matches = [...properties.values()];
+    const costs = matches.map(row => Number(row.dataset.cost)).filter(cost => cost > 0);
+    const unitCosts = matches.map(row => Number(row.dataset.unitCost)).filter(cost => cost > 0);
+    document.getElementById('count').textContent = properties.size;
+    showAverage('average-cost', costs);
+    showAverage('average-unit-cost', unitCosts);
+    document.getElementById('coverage').textContent =
+      costs.length + ' with a listed rent · ' + unitCosts.length + ' with listed rent and size';
+    document.getElementById('empty').hidden = properties.size > 0;
+  }
+
+  filter.addEventListener('input', update);
+  selects.forEach(select => select.addEventListener('change', update));
+  update();
 </script>
 </html>
