@@ -8,13 +8,28 @@ sitemap: false
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Missoula rental tracker</title>
+<title>Missoula</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   body {margin: 0; background: #f5f4ef; color: #22342f; font: 16px/1.5 system-ui, sans-serif}
   main {max-width: 88rem; margin: auto; padding: clamp(1rem, 4vw, 4rem)}
   h1 {font: 600 clamp(2.4rem, 5vw, 4rem)/1.1 Georgia, serif; margin: 0 0 1rem}
   p {max-width: 65ch}
+  .topic {margin: 1.25rem 0; border: 1px solid #aab8af; border-radius: .6rem; background: #fff}
+  .topic > summary {display: flex; align-items: center; justify-content: space-between;
+    list-style: none; cursor: pointer; padding: 1rem 1.25rem; font-size: 1.35rem; font-weight: 650}
+  .topic > summary::-webkit-details-marker {display: none}
+  .topic > summary::after {content: ''; width: .55rem; height: .55rem;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(45deg); margin: 0 .25rem .3rem 1rem}
+  .topic[open] > summary::after {transform: rotate(225deg); margin-bottom: -.25rem}
+  .topic > summary:focus-visible {outline: 3px solid #175342; outline-offset: 3px}
+  .topic-content {padding: 0 1.25rem 1.25rem}
+  .topic-content > p:first-child {margin-top: 0}
+  .vehicle-table {font-size: 1rem}
+  .vehicle-table th, .vehicle-table td {padding: .85rem .7rem}
+  .vehicle-table td:first-child {font-weight: 650}
+  .estimate-note {font-size: .9rem; color: #46665b}
   label {display: block; font-weight: 600}
   #map {height: clamp(340px, 56vh, 560px); border-radius: .6rem; background: #e3ebe3}
   .pin {border: 2px solid white; border-radius: 50%; background: #175342; color: white;
@@ -48,7 +63,10 @@ sitemap: false
   a {color: #175342}
 </style>
 <main>
-  <h1>Missoula rental tracker</h1>
+  <h1>Missoula</h1>
+  <details class="topic" id="housing" open>
+  <summary>Housing</summary>
+  <div class="topic-content">
   <p>Weekly asking-rent and availability observations for 2–3 bedroom rentals near
   Slant Streets, University District, and Riverfront. The target is a 12-month lease starting in August 2027.</p>
   <div class="filters"><label>Source<select data-field="source"><option value="">All</option><option>Facebook</option><option>ForRent.com</option><option>Furnished Finder</option><option>Homes.com</option><option>Trulia</option><option>Zillow</option><option>Zumper</option></select></label><label>Neighborhood<select data-field="area"><option value="">All</option><option>Near Franklin Elementary</option><option>Near University District</option><option>Riverfront</option><option>Slant Streets</option><option>University District</option></select></label><label>Type<select data-field="property_type"><option value="">All</option><option>Apartment</option><option>Condo</option><option>House</option><option>Lower-level unit</option><option>Townhouse</option></select></label><label>Beds<select data-field="bedrooms"><option value="">All</option><option>2</option><option>3</option></select></label><label>Baths<select data-field="bathrooms"><option value="">All</option><option>1</option><option>1.5</option><option>2</option><option>2.5</option></select></label><label>August fit<select data-field="august_2027_fit"><option value="">All</option><option>Confirmed</option><option>Incompatible</option><option>Unconfirmed</option></select></label><label>Furnishing<select data-field="furnishing"><option value="">All</option><option>Furnished</option><option>Unfurnished</option><option>Unknown</option></select></label></div>
@@ -88,6 +106,49 @@ sitemap: false
   <p>Green pins show street addresses. Brown pins group rentals by approximate area.
   Select a pin for listings and monthly costs.</p>
   <div id="map" aria-label="Missoula rentals" role="region"></div>
+  </div>
+  </details>
+  <details class="topic" id="vehicle">
+  <summary>Vehicle</summary>
+  <div class="topic-content">
+  <p>New vehicles for Missoula, purchased with cash and driven 10,000 miles per year.
+  Each option includes white paint, a hitch, and roof crossbars.</p>
+  <div class="table" role="region" aria-label="Vehicle cost comparison" tabindex="0">
+    <table class="vehicle-table">
+      <thead><tr><th scope="col">Vehicle</th><th scope="col">Configuration</th>
+      <th scope="col">Estimated cash purchase</th><th scope="col">Estimated monthly costs</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Vehicle">Rivian R2</td>
+        <td data-label="Configuration">Standard AWD, Glacier White, hitch, roof crossbars</td>
+        <td data-label="Estimated cash purchase">$56,800</td>
+        <td data-label="Estimated monthly costs">$340–$545</td></tr>
+        <tr><td data-label="Vehicle">Toyota RAV4</td>
+        <td data-label="Configuration">LE Hybrid AWD, white, hitch, roof crossbars</td>
+        <td data-label="Estimated cash purchase">$37,350</td>
+        <td data-label="Estimated monthly costs">$290–$435</td></tr>
+        <tr><td data-label="Vehicle">Toyota Tacoma + GFC</td>
+        <td data-label="Configuration">SR Double Cab 4WD, six-speed manual, 5-foot bed,
+        white, hitch, compatible crossbars, GFC V2 Pro with sleeping platform and mattress</td>
+        <td data-label="Estimated cash purchase">$49,000–$49,500</td>
+        <td data-label="Estimated monthly costs">$355–$510</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="estimate-note">Planning estimates as of January 2027 for an October 2027 purchase.
+  Purchase totals include destination and estimated registration and dealer fees.
+  Monthly costs include insurance, annual registration saved monthly, fuel or home electricity,
+  and a maintenance and tire reserve. No loan payment. Depreciation is excluded.</p>
+  <p class="estimate-note">R2 charging assumes mostly home charging.
+  The Tacoma total uses GFC’s $7,450 promotional base price. Camper installation,
+  compatible rack hardware, options, and additional insurance need confirmation.
+  Home charger installation and separate winter tires are additional.</p>
+  <p>Compare current specifications and pricing at
+  <a href="https://rivian.com/configurations/builder/r2">Rivian</a>,
+  <a href="https://www.toyota.com/rav4/">Toyota RAV4</a>,
+  <a href="https://www.toyota.com/tacoma/">Toyota Tacoma</a>, and
+  <a href="https://gofastcampers.com/products/v2-pro-camper">Go Fast Campers</a>.</p>
+  </div>
+  </details>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -148,7 +209,7 @@ sitemap: false
       {padding: [32, 32], maxZoom: 14, animate: false});
   }
   const selects = [...document.querySelectorAll('select[data-field]')];
-  const rows = [...document.querySelectorAll('tbody tr')];
+  const rows = [...document.querySelectorAll('#housing tbody tr')];
   const currency = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
 
   function showAverage(id, values) {
@@ -179,6 +240,11 @@ sitemap: false
   }
 
 
+  document.getElementById('housing').addEventListener('toggle', () => {
+    if (map && document.getElementById('housing').open) {
+      requestAnimationFrame(() => map.invalidateSize());
+    }
+  });
   selects.forEach(select => select.addEventListener('change', update));
   update();
 </script>
