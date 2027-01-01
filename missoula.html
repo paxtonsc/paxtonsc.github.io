@@ -1,0 +1,53 @@
+---
+layout: null
+permalink: /missoula/
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Missoula rental tracker</title>
+<style>
+  body {margin: 0; background: #f5f4ef; color: #22342f; font: 16px/1.5 system-ui, sans-serif}
+  main {max-width: 88rem; margin: auto; padding: clamp(1rem, 4vw, 4rem)}
+  h1 {font: 600 clamp(2.4rem, 5vw, 4rem)/1.1 Georgia, serif; margin: 0 0 1rem}
+  p {max-width: 65ch}
+  label {display: block; font-weight: 600}
+  input {box-sizing: border-box; width: min(100%, 28rem); padding: .65rem; font: inherit; margin: .4rem 0 1rem}
+  .table {overflow-x: auto; border: 1px solid #aab8af; border-radius: .5rem; background: white}
+  table {width: 100%; border-collapse: collapse; font-size: .9rem}
+  th, td {text-align: left; vertical-align: top; padding: .7rem; border-bottom: 1px solid #dce4dd}
+  th {background: #e3ebe3}
+  td:first-child {white-space: nowrap}
+  tbody tr:nth-child(even) {background: #f8faf7}
+  a {color: #175342}
+</style>
+<main>
+  <h1>Missoula rental tracker</h1>
+  <p>Weekly asking-rent and availability observations for 2–3 bedroom rentals near
+  Slant Streets, University District, and Riverfront. The target is a 12-month lease starting in August 2027.</p>
+  <label for="filter">Search observations</label>
+  <input type="search" id="filter" placeholder="Try Riverfront or Confirmed">
+  <div class="table" role="region" aria-label="Rental observations" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Observed</th><th scope="col">Address</th><th scope="col">Area</th><th scope="col">Type</th><th scope="col">Beds</th><th scope="col">Baths</th><th scope="col">Monthly rent</th><th scope="col">Availability</th><th scope="col">Lease</th><th scope="col">August fit</th><th scope="col">Status</th><th scope="col">Notes</th><th scope="col">Source</th></tr></thead>
+      <tbody><tr><td>2027-01-01</td><td>107 E Kent Ave</td><td>University District</td><td>House</td><td>2</td><td>1.5</td><td>$1,900</td><td>Available now</td><td>6 months listed as negotiable</td><td>Unconfirmed</td><td>Advertised</td><td>Advertised by Bitterroot Property Management</td><td><a href="https://www.forrent.com/mt/missoula/107-e-kent-ave/b9tj5db">Listing</a></td></tr>
+<tr><td>2027-01-01</td><td>416 Evans Ave #B</td><td>University District</td><td>Lower-level unit</td><td>3</td><td>1</td><td>$1,595</td><td>Move-in ready</td><td>—</td><td>Unconfirmed</td><td>Advertised</td><td>Neighborhood results page includes this address</td><td><a href="https://www.zumper.com/apartments-for-rent/missoula-mt/university-district">Listing</a></td></tr>
+<tr><td>2027-01-01</td><td>534 S 1st St W</td><td>Riverfront</td><td>House</td><td>2</td><td>1</td><td>$1,800</td><td>—</td><td>Lease ends 2027-06-21 when owner takes occupancy</td><td>Incompatible</td><td>Advertised</td><td>Exact move-in date not shown</td><td><a href="https://www.homes.com/property/534-s-1st-st-w-missoula-mt/whye4y05355mf/">Listing</a></td></tr>
+<tr><td>2027-01-01</td><td>1412 S 2nd St W #C</td><td>Riverfront</td><td>Apartment</td><td>2</td><td>1</td><td>$1,300 + $75 fees</td><td>Available now</td><td>6–8 months</td><td>Incompatible</td><td>Advertised</td><td>Search snapshot is older and current availability needs rechecking</td><td><a href="https://www.trulia.com/home/1412-s-2nd-st-w-c-missoula-mt-59801-2088601945">Listing</a></td></tr></tbody>
+    </table>
+  </div>
+  <p id="empty" hidden role="status">No observations match your search.</p>
+</main>
+<script>
+  const filter = document.getElementById('filter');
+  const rows = [...document.querySelectorAll('tbody tr')];
+  filter.addEventListener('input', () => {
+    const query = filter.value.trim().toLowerCase();
+    rows.forEach(row => { row.hidden = !row.textContent.toLowerCase().includes(query); });
+    document.getElementById('empty').hidden = rows.some(row => !row.hidden);
+  });
+</script>
+</html>
